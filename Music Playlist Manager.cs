@@ -1,4 +1,7 @@
 ﻿
+using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
+
 public class Playlist
 {
     public Song Current { get; set; }
@@ -92,7 +95,19 @@ public class Playlist
     }
     public void BubbleSortByTitle()
     {
-
+        List<Song> BubleSortedList = new List<Song>();
+        if (Current == null) return;
+        if (Current != null)
+        {
+            char firstChar = Current.Title[0];
+            if (firstChar < Current.Previous.Title[0])
+            {
+                BubleSortedList.Add(Current);
+                Current = Current.Next;
+            }
+            
+            
+        }
     }
     
 }
