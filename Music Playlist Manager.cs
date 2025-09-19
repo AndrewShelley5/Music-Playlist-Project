@@ -87,29 +87,60 @@ public class Playlist
 
     public void InsertionSortByTitle()
     {
+        List<Song> InsertionSortedList = new List<Song>();
+        for (int i = 1; i < InsertionSortedList.Count; i++)
+        {
+            var key = InsertionSortedList[i];
+            int j = i - 1;
 
+            while (j >= 0 && InsertionSortedList[j].Title[0] > key.Title[0])
+            {
+                InsertionSortedList[j + 1] = InsertionSortedList[j];
+                j = j - 1;
+            }
+            InsertionSortedList[j + 1] = key;
+        }
     }
     public void SelectionSortByTitle()
     {
-
+        List<Song> SelectionSortedList = new List<Song>();
+        int n = SelectionSortedList.Count;
+        for (int i = 0; i < n - 1; i++)
+        {
+            int minIndex = i;
+            for (int j = i + 1; j < n; j++)
+            {
+                char firstCharA = SelectionSortedList[j].Title[0];
+                char firstCharB = SelectionSortedList[minIndex].Title[0];
+                if (firstCharA < firstCharB)
+                {
+                    minIndex = j;
+                }
+            }
+            var temp = SelectionSortedList[minIndex];
+            SelectionSortedList[minIndex] = SelectionSortedList[i];
+            SelectionSortedList[i] = temp;
+        }
     }
     public void BubbleSortByTitle()
     {
         List<Song> BubleSortedList = new List<Song>();
-        if (Current == null) return;
-        if (Current != null)
+        for (int i = 0; i < BubleSortedList.Count - 1; i++)
         {
-            char firstChar = Current.Title[0];
-            if (firstChar < Current.Previous.Title[0])
+            for (int j = 0; j < BubleSortedList.Count - i - 1; j++)
             {
-                BubleSortedList.Add(Current);
-                Current = Current.Next;
+                char firstCharA = BubleSortedList[j].Title[0];
+                char firstCharB = BubleSortedList[j + 1].Title[0];
+                if (firstCharA > firstCharB)
+                {
+                    var temp = BubleSortedList[j];
+                    BubleSortedList[j] = BubleSortedList[j + 1];
+                    BubleSortedList[j + 1] = temp;
+                }
             }
-            
-            
         }
     }
-    
+
 }
 
 public class Song
